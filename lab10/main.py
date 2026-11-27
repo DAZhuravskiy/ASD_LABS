@@ -5,7 +5,7 @@ def merge(left, right): #сливаем два отсортированных с
     while i < len(left) and j < len(right): #пока в обоих списках есть элементы берём меньший из двух
         if left[i] <= right[j]: #Сохраняет порядок равных элементов
             result.append(left[i])
-            i += 1
+            i += 1 #Сдвигаем указатель
         else:
             result.append(right[j])
             j += 1
