@@ -1,13 +1,15 @@
-def merge(left, right):
+#Сортировка слиянием
+def merge(left, right): #сливаем два отсортированных списка в один отсортированный
     result = []
     i = j = 0
-    while i < len(left) and j < len(right):
-        if left[i] <= right[j]:
+    while i < len(left) and j < len(right): #пока в обоих списках есть элементы берём меньший из двух
+        if left[i] <= right[j]: #Сохраняет порядок равных элементов
             result.append(left[i])
             i += 1
         else:
             result.append(right[j])
             j += 1
+    #Один из списков закончился, остаток другого отсортирован - дописываем целиком
     result.extend(left[i:])
     result.extend(right[j:])
     return result
