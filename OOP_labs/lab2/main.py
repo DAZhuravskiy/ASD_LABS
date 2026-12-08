@@ -1,11 +1,47 @@
 import math
 
-class Point3d:
+class Point2D:
+    total_points_count = 0
+
+    def __init__(self, x, y):
+        self.x = x
+        self.y = y
+        Point2D.total_points_count += 1
+
+    def __str__(self):
+        return f"(({self.x:.2f}, {self.y:.2f}))"
+
+    def __repr__(self):
+        return f"Point2D(x={self.x:.2f}, y={self.y:.2f})"
+
+    def distance_to(self, other):
+        return math.sqrt((other.x - self.x) ** 2 + (other.y - self.y) ** 2)
+
+    @classmethod
+    def origin(cls):
+        return cls(0.0, 0.0)
+
+    @classmethod
+    def clone(cls, point):
+        return cls(point.x, point.y)
+
+    @classmethod
+    def from_polar(cls, r, theta_degrees):
+        theta_radians = math.radians(theta_degrees)
+        x = r * math.cos(theta_radians)
+        y = r * math.sin(theta_radians)
+        return cls(x, y)
+
+    @staticmethod
+    def distance_between(p1, p2):
+        return math.sqrt((p2[0] - p1[0]) ** 2 + (p2[1] - p1[1]) ** 2)
+
+
+class Point3d(Point2D):
     _total_points_count = 0
 
     def __init__(self, x, y, z):
-        self.x = float(x)
-        self.y = float(y)
+        super().__init__(float(x), float(y))
         self.z = float(z)
         Point3d._total_points_count += 1
 
