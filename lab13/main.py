@@ -1,0 +1,51 @@
+import sys
+from pathlib import Path
+
+# Разрешаем запуск файла напрямую из любой папки.
+if not __package__:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from asd_common.hashing import WordCount, build_table, hash_word
+
+
+class HashTable:
+    def __init__(self):
+        self.slots = [None] * 8
+        self.size = 0
+
+    def _find_slot(self, word):
+        index = hash_word(word) % len(self.slots)
+        # При коллизии пробуем следующую ячейку, с переходом через конец таблицы.
+        while self.slots[index] is not None and self.slots[index].word != word:
+            index = (index + 1) % len(self.slots)
+        return index
+
+    def _grow(self):
+        old_slots = self.slots
+        self.slots = [None] * (2 * len(old_slots))
+        # После изменения размера индексы считаются заново, частоты сохраняются.
+        for entry in old_slots:
+            if entry is not None:
+                self.slots[self._find_slot(entry.word)] = entry
+
+    def add(self, word):
+        index = self._find_slot(word)
+        entry = self.slots[index]
+        if entry is not None:
+            entry.count += 1
+            return
+
+        # Держим заполненность не выше 70%, чтобы поиск всегда нашёл пустую ячейку.
+        if (self.size + 1) * 10 > len(self.slots) * 7:
+            self._grow()
+            index = self._find_slot(word)
+        self.slots[index] = WordCount(word)
+        self.size += 1
+
+    def rows(self):
+        for entry in self.slots:
+            yield () if entry is None else (entry,)
+
+
+if __name__ == "__main__":
+    build_table(HashTable(), "Лабораторная №13. Хеш-таблица с линейным пробированием")
