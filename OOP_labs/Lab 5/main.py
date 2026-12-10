@@ -1,7 +1,7 @@
 from typing import Protocol
 
 
-# 1. Фабричный метод
+# Фабрика
 class Notification(Protocol):
     def send(self, message: str) -> str: ...
 
@@ -35,7 +35,7 @@ def create_notification(kind: str) -> Notification:
     return notification_type()
 
 
-# 2. Адаптер
+# Адаптер
 class FahrenheitSensor:
     def __init__(self, temperature: float) -> None:
         self._temperature = temperature
@@ -60,7 +60,7 @@ def show_temperature(sensor: CelsiusSensor) -> None:
     print(f"{sensor.get_celsius():.1f} °C")
 
 
-# 3. Стратегия
+# Стратегия
 class DeliveryStrategy(Protocol):
     def cost(self, weight: float) -> float: ...
 
