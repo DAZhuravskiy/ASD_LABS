@@ -51,7 +51,6 @@ class LinkedList:
                 if previous is None:
                     self.head = node.next
                 else:
-                    # Например, при удалении B из A → B → C узел A начинает ссылаться на C.
                     previous.next = node.next
                 if node is self.tail:
                     # Если удаляем хвост, его предшественник становится новым хвостом.
