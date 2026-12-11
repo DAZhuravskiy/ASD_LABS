@@ -15,11 +15,11 @@ def hash_word(word):
     for letter in word:
         # ord - числовой код буквы, умножаем предыдущий результат на 32 и прибавляем код буквы. Маска оставляет младшие 64 бита результата.
         result = (result * 31 + ord(letter)) & ((1 << 64) - 1)
-    return result
+    return result # Таблица сама вычислит индекс как хеш % размер таблицы.
 
 
 def build_table(table, description):
-    # table - объект хэш-таблицы из lab13 или lab14.
+    # table - объект хеш-таблицы из lab13 или lab14.
     parser = argparse.ArgumentParser(description=description)
     parser.add_argument("input", help="входной текстовый файл")
     parser.add_argument("output", help="файл для записи хеш-таблицы")
