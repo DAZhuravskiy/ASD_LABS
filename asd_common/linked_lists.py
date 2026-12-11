@@ -3,7 +3,7 @@ from math import isfinite
 
 
 def sorting_key(value):
-    # Условие преподавателя можно задать здесь. Пока сравниваем сами числа.
+    # Сравниваем сами числа.
     return value
 
 
