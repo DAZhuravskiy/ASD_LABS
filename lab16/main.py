@@ -1,3 +1,4 @@
+# Прямой обход со стеком.
 import sys
 from pathlib import Path
 
