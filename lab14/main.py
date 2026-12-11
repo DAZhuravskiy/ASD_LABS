@@ -1,3 +1,4 @@
+# Хеш-таблица со связными списками.
 import sys
 from dataclasses import dataclass
 from pathlib import Path
