@@ -24,6 +24,7 @@ class HashTable:
 
     def add(self, word):
         index = hash_word(word) % len(self.buckets)
+        # Начинаем поиск с головы цепочки по вычисленному индексу.
         node = self.buckets[index]
         # Все слова с одинаковым индексом хранятся в одном связном списке.
         while node is not None:
@@ -33,7 +34,7 @@ class HashTable:
                 return
             node = node.next
 
-        # Увеличиваем число ячеек, когда уникальных слов уже столько же, сколько ячеек.
+        # Дойдя до конца цепочки, знаем, что слово встречается впервые.
         # Ставим новый узел в начало цепочки, сохраняя прежнюю голову в next.
         self.buckets[index] = ListNode(WordCount(word), self.buckets[index])
 
@@ -44,6 +45,7 @@ class HashTable:
             while node is not None:
                 entries.append(node.entry)
                 node = node.next
+            # Даже пустую цепочку выдаём как отдельную ячейку, чтобы сохранить индексы.
             yield entries
 
 

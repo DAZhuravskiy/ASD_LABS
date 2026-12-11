@@ -20,6 +20,7 @@ class HashTable:
         index = hash_word(word) % len(self.slots)
         # При коллизии пробуем следующую ячейку, с переходом через конец таблицы.
         while self.slots[index] is not None and self.slots[index].word != word:
+            # Например, после индекса 7 в таблице из 8 ячеек проверяем индекс 0.
             index = (index + 1) % len(self.slots)
         # Останавливаемся на совпавшем слове или первой свободной ячейке.
         return index
@@ -30,6 +31,7 @@ class HashTable:
         # После изменения размера индексы считаются заново, частоты сохраняются.
         for entry in old_slots:
             if entry is not None:
+                # Переносим готовую запись целиком, вместе с накопленной частотой.
                 self.slots[self._find_slot(entry.word)] = entry
 
     def add(self, word):

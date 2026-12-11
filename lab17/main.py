@@ -1,4 +1,4 @@
-# Бинарное дерево поиска.
+# Циклический односвязный список вещественных чисел.
 import sys
 from dataclasses import dataclass
 from pathlib import Path
@@ -25,6 +25,7 @@ class LinkedList:
     def nodes(self):
         if self.tail is None:
             return
+        # Начинаем обход с головы, на которую ссылается хвост.
         node = self.tail.next
         while True:
             yield node
@@ -38,8 +39,10 @@ class LinkedList:
         if self.tail is None:
             node.next = node  # Первый узел замыкается сам на себя.
         else:
+            # Новый узел будет стоять между прежним хвостом и головой.
             node.next = self.tail.next
             self.tail.next = node
+        # Теперь новый узел считается хвостом, а его next ведёт к голове.
         self.tail = node
 
     def remove(self, value):
@@ -47,11 +50,14 @@ class LinkedList:
         previous = self.tail
         for node in self.nodes():
             if node.value == value:
+                # Ссылка узла на самого себя означает, что в кольце остался один элемент.
                 if node.next is node:
                     self.tail = None  # Удаляем единственный узел.
                 else:
+                    # Замыкаем кольцо мимо удаляемого узла. При удалении головы меняется tail.next.
                     previous.next = node.next
                     if node is self.tail:
+                        # Если удалили хвост, новым хвостом становится его предшественник.
                         self.tail = previous
                 return True
             previous = node
