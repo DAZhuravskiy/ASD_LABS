@@ -35,6 +35,7 @@ class BinarySearchTree:
         node = self.root
         while node is not None and node.value != value:
             owner = node
+            # Искомый ключ может быть только в одном из двух поддеревьев.
             field = "left" if value < node.value else "right"
             node = getattr(owner, field)
         return owner, field
@@ -47,6 +48,7 @@ class BinarySearchTree:
         owner, field = self._find_link(value)
         if getattr(owner, field) is not None:
             return False
+        # Ключа ещё нет, поэтому найденное поле указывает на свободное место.
         setattr(owner, field, Node(value))
         return True
 
@@ -64,7 +66,7 @@ class BinarySearchTree:
                 owner, field = successor, "left"
                 successor = successor.left
             node.value = successor.value
-            node = successor
+            node = successor  # Теперь удаляем вершину, чей ключ перенесли.
 
         # У оставшейся к удалению вершины максимум один потомок.
         child = node.left if node.left is not None else node.right

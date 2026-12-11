@@ -45,6 +45,7 @@ class HashTable:
         if self.size == len(self.buckets):
             self._grow()
             index = hash_word(word) % len(self.buckets)
+        # Ставим новый узел в начало цепочки, сохраняя прежнюю голову в next.
         self.buckets[index] = ListNode(WordCount(word), self.buckets[index])
         self.size += 1
 

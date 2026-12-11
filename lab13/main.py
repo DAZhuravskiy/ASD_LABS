@@ -31,6 +31,7 @@ class HashTable:
     def add(self, word):
         index = self._find_slot(word)
         entry = self.slots[index]
+        # Повторное слово увеличивает частоту и не занимает новую ячейку.
         if entry is not None:
             entry.count += 1
             return
@@ -43,6 +44,7 @@ class HashTable:
         self.size += 1
 
     def rows(self):
+        # Для записи в файл выдаём пустую строку таблицы или одну запись по индексу.
         for entry in self.slots:
             yield () if entry is None else (entry,)
 

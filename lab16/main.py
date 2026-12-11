@@ -12,6 +12,7 @@ def preorder(root):
     if root is None:
         return
 
+    # В стеке лежат вершины, которые ещё предстоит посетить.
     stack = [root]
     while stack:
         node = stack.pop()

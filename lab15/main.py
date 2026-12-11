@@ -8,10 +8,10 @@ if not __package__:
 from asd_common.trees import parse_tree
 
 
-# Обходы различаются моментом вывода вершины относительно обхода её потомков.
+# Пустое поддерево завершает рекурсию и не выдаёт значений.
 def preorder(node):
     if node is not None:
-        yield node.value
+        yield node.value  # Корень перед обоими поддеревьями.
         yield from preorder(node.left)
         yield from preorder(node.right)
 
@@ -19,7 +19,7 @@ def preorder(node):
 def inorder(node):
     if node is not None:
         yield from inorder(node.left)
-        yield node.value
+        yield node.value  # Корень между левым и правым поддеревьями.
         yield from inorder(node.right)
 
 
@@ -27,7 +27,7 @@ def postorder(node):
     if node is not None:
         yield from postorder(node.left)
         yield from postorder(node.right)
-        yield node.value
+        yield node.value  # Корень после обоих поддеревьев.
 
 
 def main():
