@@ -1,39 +1,58 @@
 import sys
+from dataclasses import dataclass
 from pathlib import Path
+from typing import Optional
 
-# Разрешаем запуск файла напрямую из любой папки.
+# При прямом запуске добавляем корень проекта для импорта общего меню.
 if not __package__:
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from asd_common.trees import parse_tree
+from asd_common.linked_lists import run_list
 
 
-def preorder(root):
-    # Для пустого дерева генератор сразу заканчивает работу.
-    if root is None:
-        return
-
-    # В стеке лежат вершины, которые ещё предстоит посетить.
-    stack = [root]
-    while stack:
-        # Снимаем последний добавленный узел и выдаём его ключ до потомков.
-        node = stack.pop()
-        yield node.value
-        # Правый потомок кладётся первым, чтобы левый был снят со стека раньше.
-        if node.right is not None:
-            stack.append(node.right)
-        if node.left is not None:
-            stack.append(node.left)
+@dataclass
+class Node:
+    value: float
+    prev: Optional["Node"] = None
+    next: Optional["Node"] = None
 
 
-def main():
-    try:
-        root = parse_tree(sys.stdin.readline())
-    except ValueError as error:
-        sys.exit(f"Ошибка при обработке дерева: {error}")
-    # Выводим ключи в порядке, в котором их выдаёт обход.
-    print(*preorder(root))
+class LinkedList:
+    def __init__(self):
+        self.head = None
+        self.tail = None
+
+    def nodes(self):
+        node = self.head
+        while node is not None:
+            yield node
+            node = node.next
+
+
+    def append(self, value):
+        # Новый узел помнит прежний хвост как своего предшественника.
+        node = Node(value, prev=self.tail)
+        if self.tail is None:
+            self.head = node
+        else:
+            self.tail.next = node
+        self.tail = node
+
+    def remove(self, value):
+        for node in self.nodes():
+            if node.value == value:
+                # Замыкаем обе ссылки между соседями удаляемого узла.
+                if node.prev is None:
+                    self.head = node.next
+                else:
+                    node.prev.next = node.next
+                if node.next is None:
+                    self.tail = node.prev
+                else:
+                    node.next.prev = node.prev
+                return True
+        return False
 
 
 if __name__ == "__main__":
-    main()
+    run_list(LinkedList(), "Лабораторная №16. Двусвязный список")

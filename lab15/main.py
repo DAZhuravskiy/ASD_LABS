@@ -1,51 +1,57 @@
 import sys
+from dataclasses import dataclass
 from pathlib import Path
+from typing import Optional
 
-# Разрешаем запуск файла напрямую из любой папки.
+# При прямом запуске добавляем корень проекта для импорта общего меню.
 if not __package__:
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from asd_common.trees import parse_tree
+from asd_common.linked_lists import run_list
 
 
-# Пустое поддерево завершает рекурсию и не выдаёт значений.
-def preorder(node):
-    if node is not None:
-        yield node.value  # Корень перед обоими поддеревьями.
-        # yield from передаёт вызывающему коду все ключи из рекурсивного обхода.
-        yield from preorder(node.left)
-        yield from preorder(node.right)
+@dataclass
+class Node:
+    value: float
+    next: Optional["Node"] = None
 
 
-def inorder(node):
-    if node is not None:
-        yield from inorder(node.left)
-        yield node.value  # Корень между левым и правым поддеревьями.
-        yield from inorder(node.right)
+class LinkedList:
+    def __init__(self):
+        self.head = None
+        self.tail = None
+
+    def nodes(self):
+        node = self.head
+        while node is not None:
+            yield node
+            node = node.next
 
 
-def postorder(node):
-    if node is not None:
-        yield from postorder(node.left)
-        yield from postorder(node.right)
-        yield node.value  # Корень после обоих поддеревьев.
+    def append(self, value):
+        node = Node(value)
+        # У пустого списка новый узел становится и первым, и последним.
+        if self.tail is None:
+            self.head = node
+        else:
+            self.tail.next = node
+        self.tail = node
 
-
-def main():
-    try:
-        # Разбираем строку вида 8(3,10) и получаем ссылку на корень.
-        root = parse_tree(sys.stdin.readline())
-        # Используем один цикл вывода для трёх функций обхода.
-        for label, traverse in (
-            ("Прямой обход", preorder),
-            ("Центральный обход", inorder),
-            ("Концевой обход", postorder),
-        ):
-            # Звёздочка раскрывает последовательность ключей в аргументы print().
-            print(f"{label}:", *traverse(root))
-    except (ValueError, RecursionError) as error:
-        sys.exit(f"Ошибка при обработке дерева: {error}")
+    def remove(self, value):
+        previous = None
+        for node in self.nodes():
+            if node.value == value:
+                # Обходим удаляемый узел. Для первого узла меняем саму голову.
+                if previous is None:
+                    self.head = node.next
+                else:
+                    previous.next = node.next
+                if node is self.tail:
+                    self.tail = previous
+                return True
+            previous = node
+        return False
 
 
 if __name__ == "__main__":
-    main()
+    run_list(LinkedList(), "Лабораторная №15. Односвязный список")
