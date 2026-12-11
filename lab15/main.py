@@ -1,3 +1,4 @@
+# Рекурсивные обходы дерева.
 import sys
 from pathlib import Path
 
