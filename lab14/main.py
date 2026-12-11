@@ -12,11 +12,13 @@ from asd_common.hashing import WordCount, build_table, hash_word
 @dataclass
 class ListNode:
     entry: WordCount
+    # next ссылается на следующий узел цепочки. У последнего узла это None.
     next: "ListNode | None" = None
 
 
 class HashTable:
     def __init__(self):
+        # Каждая ячейка хранит голову цепочки. None обозначает пустую цепочку.
         self.buckets = [None] * 8
         self.size = 0
 
@@ -28,6 +30,7 @@ class HashTable:
             while node is not None:
                 next_node = node.next
                 index = hash_word(node.entry.word) % len(self.buckets)
+                # Вставляем перенесённый узел в голову цепочки по новому индексу.
                 node.next = self.buckets[index]
                 self.buckets[index] = node
                 node = next_node
@@ -37,11 +40,13 @@ class HashTable:
         node = self.buckets[index]
         # Все слова с одинаковым индексом хранятся в одном связном списке.
         while node is not None:
+            # Сравниваем сами слова, потому что один индекс может быть у разных слов.
             if node.entry.word == word:
                 node.entry.count += 1
                 return
             node = node.next
 
+        # Увеличиваем число ячеек, когда уникальных слов уже столько же, сколько ячеек.
         if self.size == len(self.buckets):
             self._grow()
             index = hash_word(word) % len(self.buckets)
@@ -51,6 +56,7 @@ class HashTable:
 
     def rows(self):
         for node in self.buckets:
+            # Собираем всю цепочку в одну строку будущей таблицы.
             entries = []
             while node is not None:
                 entries.append(node.entry)

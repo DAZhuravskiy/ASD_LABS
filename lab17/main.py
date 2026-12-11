@@ -14,13 +14,16 @@ def validate_bst(root):
     node = root
     previous = None
     while node is not None or stack:
+        # Спускаемся влево, оставляя предков в стеке для последующего посещения.
         while node is not None:
             stack.append(node)
             node = node.left
+        # Левое поддерево этой вершины уже просмотрено. Теперь проверяем её ключ.
         node = stack.pop()
         if previous is not None and node.value <= previous:
             raise ValueError("введённое дерево не является деревом поиска")
         previous = node.value
+        # После проверки вершины переходим в её правое поддерево.
         node = node.right
 
 
@@ -31,6 +34,7 @@ class BinarySearchTree:
 
     def _find_link(self, value):
         # Возвращаем ссылку через имя поля, чтобы работать и с корнем, и с потомками.
+        # Начинаем с поля root самого дерева. Для потомка владельцем будет его родитель.
         owner, field = self, "root"
         node = self.root
         while node is not None and node.value != value:
@@ -38,6 +42,7 @@ class BinarySearchTree:
             # Искомый ключ может быть только в одном из двух поддеревьев.
             field = "left" if value < node.value else "right"
             node = getattr(owner, field)
+        # Поле содержит найденный узел или None в месте, куда можно вставить ключ.
         return owner, field
 
     def contains(self, value):
@@ -61,6 +66,7 @@ class BinarySearchTree:
         if node.left is not None and node.right is not None:
             # Минимум правого поддерева заменяет удаляемый ключ.
             owner, field = node, "right"
+            # Ищем самый левый узел правого поддерева. Это ближайший больший ключ.
             successor = node.right
             while successor.left is not None:
                 owner, field = successor, "left"
@@ -70,6 +76,7 @@ class BinarySearchTree:
 
         # У оставшейся к удалению вершины максимум один потомок.
         child = node.left if node.left is not None else node.right
+        # Заменяем ссылку на удаляемую вершину её потомком. У листа здесь None.
         setattr(owner, field, child)
         return True
 
@@ -82,6 +89,7 @@ def main():
     except ValueError as error:
         sys.exit(f"Ошибка: {error}")
 
+    # Для каждого пункта меню храним функцию и два сообщения о результате.
     operations = {
         "1": (tree.contains, "Вершина найдена.", "Вершина не найдена."),
         "2": (tree.insert, "Вершина добавлена.", "Вершина уже есть в дереве."),
@@ -103,6 +111,7 @@ def main():
         except EOFError:
             break
 
+        # Операция возвращает True при успехе и False в остальных случаях.
         operation, success, failure = operations[choice]
         print(success if operation(value) else failure)
 

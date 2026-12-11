@@ -10,14 +10,17 @@ from asd_common.hashing import WordCount, build_table, hash_word
 
 class HashTable:
     def __init__(self):
+        # None обозначает свободную ячейку. size считает только уникальные слова.
         self.slots = [None] * 8
         self.size = 0
 
     def _find_slot(self, word):
+        # Остаток переводит хеш в допустимый индекс от 0 до размера массива минус 1.
         index = hash_word(word) % len(self.slots)
         # При коллизии пробуем следующую ячейку, с переходом через конец таблицы.
         while self.slots[index] is not None and self.slots[index].word != word:
             index = (index + 1) % len(self.slots)
+        # Останавливаемся на совпавшем слове или первой свободной ячейке.
         return index
 
     def _grow(self):
@@ -39,7 +42,9 @@ class HashTable:
         # Держим заполненность не выше 70%, чтобы поиск всегда нашёл пустую ячейку.
         if (self.size + 1) * 10 > len(self.slots) * 7:
             self._grow()
+            # После расширения свободную позицию ищем уже в новом массиве.
             index = self._find_slot(word)
+        # У нового слова частота начинается с единицы.
         self.slots[index] = WordCount(word)
         self.size += 1
 
@@ -50,4 +55,5 @@ class HashTable:
 
 
 if __name__ == "__main__":
+    # Общий модуль читает файл и вызывает add() для каждого найденного слова.
     build_table(HashTable(), "Лабораторная №13. Хеш-таблица с линейным пробированием")
