@@ -1,3 +1,4 @@
+# Бинарное дерево поиска.
 import sys
 from pathlib import Path
 
